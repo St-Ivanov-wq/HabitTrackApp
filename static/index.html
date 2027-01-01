@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit.Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span><span>Habit.Coach</span><small>v1.0 // online</small></div>
+    <nav id="tabs">
+      <button data-tab="today" class="active">Today</button>
+      <button data-tab="journal">Journal</button>
+      <button data-tab="habits">Habits</button>
+      <button data-tab="todos">To-dos</button>
+      <button data-tab="insights">Insights</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="tab-today" class="tab active">
+      <h1 id="greeting">Hello</h1>
+      <div class="grid">
+        <article class="card word">
+          <h3>Word of the day</h3>
+          <div class="big" id="wotd-word"></div>
+          <div class="muted" id="wotd-pos"></div>
+          <p id="wotd-def"></p>
+          <p class="example" id="wotd-ex"></p>
+        </article>
+
+        <article class="card">
+          <h3>Today's habits</h3>
+          <ul id="today-habits" class="habit-checks"></ul>
+          <p class="muted small" id="today-habits-empty">No habits yet. Add some in the Habits tab.</p>
+        </article>
+
+        <article class="card">
+          <h3>Top to-dos</h3>
+          <ul id="today-todos" class="todo-list compact"></ul>
+          <form id="quick-todo" class="inline-form">
+            <input name="text" placeholder="Quick add a to-do…" autocomplete="off">
+            <button>Add</button>
+          </form>
+        </article>
+
+        <article class="card focus">
+          <h3>Focus timer</h3>
+          <div class="timer" id="timer">25:00</div>
+          <div class="row">
+            <button class="chip" data-min="25">25 min</button>
+            <button class="chip" data-min="50">50 min</button>
+            <button class="chip" data-min="5">5 min break</button>
+          </div>
+          <input id="focus-label" placeholder="What are you working on?" autocomplete="off">
+          <div class="row">
+            <button id="timer-start" class="primary">Start</button>
+            <button id="timer-reset">Reset</button>
+          </div>
+          <p class="muted small">Focused today: <b id="focus-today">0</b> min</p>
+        </article>
+
+        <article class="card wide">
+          <h3>Journal prompt</h3>
+          <p class="prompt" id="prompt"></p>
+          <form id="quick-entry">
+            <textarea name="content" rows="4" placeholder="Write a few lines about your day…"></textarea>
+            <div class="row between">
+              <span class="muted small" id="journaled-status"></span>
+              <button class="primary">Save entry</button>
+            </div>
+          </form>
+          <div id="suggested-todos"></div>
+        </article>
+
+        <article class="card tip wide">
+          <h3>Productivity tip</h3>
+          <p id="tip"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="tab-journal" class="tab">
+      <h1>Journal</h1>
+      <article class="card">
+        <form id="entry-form">
+          <div class="row">
+            <input type="date" name="date" id="entry-date">
+          </div>
+          <textarea name="content" rows="6" placeholder="How did today go? What's on your mind?"></textarea>
+          <div class="row between">
+            <span class="muted small">Mood is estimated automatically as you save.</span>
+            <button class="primary">Save entry</button>
+          </div>
+        </form>
+      </article>
+      <input id="journal-search" placeholder="Search entries…" class="search">
+      <div id="entries"></div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="tab-habits" class="tab">
+      <h1>Habits</h1>
+      <article class="card">
+        <form id="habit-form" class="inline-form">
+          <input name="emoji" value="✅" class="emoji-input" maxlength="4" aria-label="Emoji">
+          <input name="name" placeholder="New habit, e.g. Read 10 pages" autocomplete="off">
+          <button class="primary">Add habit</button>
+        </form>
+      </article>
+      <div id="habit-list"></div>
+    </section>
+
+    <!-- TODOS -->
+    <section id="tab-todos" class="tab">
+      <h1>To-dos</h1>
+      <article class="card">
+        <form id="todo-form" class="inline-form">
+          <input name="text" placeholder="What needs doing?" autocomplete="off">
+          <select name="priority" aria-label="Priority">
+            <option value="1">High</option>
+            <option value="2" selected>Normal</option>
+            <option value="3">Low</option>
+          </select>
+          <input type="date" name="due" aria-label="Due date">
+          <button class="primary">Add</button>
+        </form>
+      </article>
+      <ul id="todo-list" class="todo-list"></ul>
+      <button id="clear-done" class="link">Clear completed</button>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="tab-insights" class="tab">
+      <h1>Insights</h1>
+      <div class="grid">
+        <article class="card wide">
+          <div class="row between">
+            <h3>Mood, last 30 days</h3>
+            <span class="badge" id="trend-badge"></span>
+          </div>
+          <div id="mood-chart"></div>
+          <p class="muted small" id="weekday-note"></p>
+        </article>
+        <article class="card">
+          <h3>This week</h3>
+          <ul class="stats" id="week-stats"></ul>
+        </article>
+        <article class="card">
+          <h3>Recurring themes</h3>
+          <div id="themes" class="tags"></div>
+        </article>
+        <article class="card wide">
+          <h3>Habits and mood</h3>
+          <div id="habit-mood"></div>
+        </article>
+        <article class="card wide coach">
+          <div class="row between">
+            <h3>AI coach // neural read</h3>
+            <button id="run-coach" class="primary">Run coach</button>
+          </div>
+          <p class="muted small" id="coach-mode"></p>
+          <div id="coach-report"><p class="muted">Run the coach to get a read of your last 30 days.</p></div>
+        </article>
+      </div>
+      <p class="muted small"><a href="/api/export" download="coach-export.json">Export all data (JSON)</a></p>
+    </section>
+  </main>
+
+  <footer class="credit">
+    <span>// Created by <b>Stilyan Ivanov</b></span>
+    <span class="muted">Habit.Coach &middot; 2027</span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
